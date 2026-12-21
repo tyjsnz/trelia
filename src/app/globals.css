@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- React Flow 主题覆盖 ---------- */
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow__controls {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #e3e3dd;
+}
+
+.react-flow__node {
+  cursor: default;
+}
+
+/* 选中节点不要 React Flow 自带的描边，用我们自己的 */
+.react-flow__node.selected {
+  outline: none;
+}
+
+/* 连线：细、无箭头、柔和，摆脱流程图观感 */
+.react-flow__edge-path {
+  stroke: #cdcdc5;
+  stroke-width: 1.25;
+}
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #9a9a94;
+}
+.react-flow__edge {
+  cursor: default;
+}
+/* 加大连线命中区，便于 hover */
+.react-flow__edge-path {
+  stroke-linecap: round;
+}
+
+.react-flow__handle {
+  opacity: 0;
+  transition: opacity 120ms;
+}
+.react-flow__node:hover .react-flow__handle {
+  opacity: 1;
+}
+
+.react-flow__pane {
+  cursor: default;
+}
+.react-flow__pane.dragging {
+  cursor: grabbing;
+}
+
+/* ---------- 滚动条：细、不抢视觉 ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #dcdcd5;
+  border-radius: 5px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c2c2ba;
+  background-clip: content-box;
+}
+
+/* ---------- 通用 ---------- */
+/* 多行文本域自适应高度时去掉拖拽手柄 */
+textarea {
+  resize: none;
+}
+
+/* 占位符统一 */
+::placeholder {
+  color: #b4b4ad;
+}
+
+/* 选中文字的颜色 */
+::selection {
+  background: rgba(28, 28, 26, 0.12);
+}
+
+/* 输入框在编辑态不要有浏览器默认外框 */
+input:focus,
+textarea:focus {
+  outline: none;
+}
+
+/* 淡入动画 */
+@keyframes px-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.px-fade-in {
+  animation: px-fade-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes px-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.px-pop {
+  animation: px-pop 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- 窄屏适配 ---------- */
+@media (max-width: 640px) {
+  .react-flow__controls {
+    transform: scale(0.85);
+    transform-origin: bottom right;
+  }
+  .react-flow__minimap {
+    transform: scale(0.8);
+    transform-origin: bottom left;
+  }
+  .react-flow__edge-path {
+    stroke-width: 1.5;
+  }
+  /* 卡片保持固定宽度，靠画布拖动查看；若在此压缩宽度会让 DOM 换行数
+     超过布局估算的行数，导致节点互相压盖 */
+  /* 弹窗贴边留白，避免被系统手势条挡住 */
+  .px-pop {
+    max-height: 88vh;
+  }
+}
+
+/* 触摸设备：不要 300ms 点击延迟与蓝色高亮 */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  touch-action: manipulation;
+}

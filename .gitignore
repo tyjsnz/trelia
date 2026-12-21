@@ -1,0 +1,28 @@
+# 依赖与构建产物
+node_modules/
+.next/
+out/
+build/
+
+# 运行数据：账号、板数据、活动历史、加密卡片（绝不能公开）
+.data/
+
+# 环境变量
+.env
+.env.*
+!.env.example
+
+# 本地开发日志：含部署域名、nginx 路径、证书与构建信息，不公开
+CHANGES.log
+
+# 编辑器与操作系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 日志与临时文件
+*.log
+*.tsbuildinfo
+*.tmp
+*.swp
